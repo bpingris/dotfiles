@@ -46,10 +46,6 @@
 
 ---@type vim.lsp.Config
 return {
-	on_attach = function(client, bufnr)
-		client.server_capabilities.documentFormattingProvider = false
-		client.server_capabilities.documentRangeFormattingProvider = false
-	end,
 	settings = {
 		typescript = {
 			inlayHints = {
@@ -66,10 +62,12 @@ return {
 		},
 	},
 	cmd = function(dispatchers, config)
-		local cmd = "tsgo"
-		local local_cmd = (config or {}).root_dir and config.root_dir .. "/node_modules/.bin/tsgo"
-		if local_cmd and vim.fn.executable(local_cmd) == 1 then
-			cmd = local_cmd
+		local cmd = "tsc"
+		if (config or {}).root_dir then
+			local local_cmd = vim.fs.joinpath(config.root_dir, "node_modules/.bin", cmd)
+			if vim.fn.executable(local_cmd) == 1 then
+				cmd = local_cmd
+			end
 		end
 		return vim.lsp.rpc.start({ cmd, "--lsp", "--stdio" }, dispatchers)
 	end,

@@ -4,7 +4,6 @@ vim.g.maplocalleader = " "
 require("lazypack").setup({
 	"https://github.com/tpope/vim-fugitive",
 	"https://github.com/tpope/vim-rhubarb",
-	"https://github.com/christoomey/vim-tmux-navigator",
 
 	{
 		"https://github.com/saghen/blink.cmp",
@@ -58,19 +57,19 @@ require("lazypack").setup({
 		end,
 	},
 	{
+		"https://github.com/kylechui/nvim-surround",
+		event = "DeferredUIEnter",
+		after = function()
+			require("nvim-surround").setup()
+		end,
+	},
+	{
 		"https://github.com/windwp/nvim-autopairs",
 		event = "InsertEnter",
 		after = function()
 			require("nvim-autopairs").setup({
 				disable_filetype = { "TelescopePrompt", "spectre_panel", "snacks_picker_input", "fff_input" },
 			})
-		end,
-	},
-	{
-		"https://github.com/kylechui/nvim-surround",
-		event = "DeferredUIEnter",
-		after = function()
-			require("nvim-surround").setup()
 		end,
 	},
 	{
@@ -214,6 +213,32 @@ vim.api.nvim_create_user_command("FFFUpdate", function()
 	require("fff.download").download_or_build_binary()
 end, {})
 
-vim.api.nvim_create_user_command("PackUpdate", function()
-	vim.pack.update()
-end, {})
+local function nav(wincmd, dir)
+	local prev = vim.api.nvim_get_current_win()
+	vim.cmd("wincmd " .. wincmd)
+	if vim.api.nvim_get_current_win() ~= prev then
+		return -- moved within Neovim
+	end
+	-- At a split edge: cross into the surrounding multiplexer.
+	if vim.env.HERDR_PANE_ID and vim.env.HERDR_PANE_ID ~= "" then
+		local herdr = vim.env.HERDR_BIN_PATH
+		if herdr == nil or herdr == "" then
+			herdr = "herdr"
+		end
+		vim.fn.system({ herdr, "pane", "focus", "--direction", dir, "--current" })
+	elseif vim.env.TMUX and vim.env.TMUX ~= "" then
+		local tmux = { left = "Left", down = "Down", up = "Up", right = "Right" }
+		pcall(vim.cmd, "TmuxNavigate" .. tmux[dir])
+	end
+end
+
+local function map(lhs, wincmd, dir)
+	vim.keymap.set("n", lhs, function()
+		nav(wincmd, dir)
+	end, { silent = true, noremap = true })
+end
+
+map("<C-h>", "h", "left")
+map("<C-j>", "j", "down")
+map("<C-k>", "k", "up")
+map("<C-l>", "l", "right")

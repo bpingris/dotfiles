@@ -46,6 +46,9 @@ function M.strip_archive_subpath(path)
 	return path
 end
 
+--- Returns a function which matches a filepath against the given glob/wildcard patterns.
+---
+--- Also works with zipfile:/tarfile: buffers (via `strip_archive_subpath`).
 function M.root_pattern(...)
 	local patterns = M.tbl_flatten({ ... })
 	return function(startpath)

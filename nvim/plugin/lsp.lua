@@ -3,16 +3,18 @@ vim.lsp.enable({
 	"biome",
 	"clangd",
 	"gopls",
+	"gsx",
 	"jsonls",
 	"lua_ls",
-	"marksma",
+	"marksman",
 	"ols",
 	"oxfmt",
 	"oxlint",
 	"postgres-lsp",
 	"ruff",
 	"stylua",
-	"tailwindcss",
+	-- "tailwindcss",
+	"templ",
 	"terraformls",
 	"ts_go_ls",
 	"ty",
@@ -22,3 +24,9 @@ vim.lsp.enable({
 })
 
 vim.diagnostic.config({ virtual_text = true })
+
+vim.filetype.add({
+	extension = {
+		gsx = "gsx",
+	},
+})

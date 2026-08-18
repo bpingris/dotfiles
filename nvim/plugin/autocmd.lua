@@ -2,7 +2,7 @@
 vim.api.nvim_create_autocmd("TextYankPost", {
 	pattern = "*",
 	callback = function()
-		vim.hl.on_yank({ timeout = 100 })
+		vim.hl.hl_op({ timeout = 100 })
 	end,
 	group = vim.api.nvim_create_augroup("YankHighlight", { clear = true }),
 })
@@ -40,6 +40,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 })
 
 vim.api.nvim_create_autocmd("LspProgress", {
+	group = vim.api.nvim_create_augroup("LspProgress", { clear = true }),
 	callback = function()
 		vim.notify(vim.lsp.status(), vim.log.levels.INFO, { id = "lsp_progress", title = "LSP Progress" })
 	end,

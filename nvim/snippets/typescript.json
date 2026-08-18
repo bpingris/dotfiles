@@ -1,0 +1,22 @@
+{
+	"Effect.gen": {
+		"prefix": "gg",
+		"body": [
+			"Effect.gen(function* () {",
+			"\t$1",
+			"})"
+		]
+	},
+	"Yield": {
+		"prefix": "yy",
+		"body": "yield* "
+	},
+	"Effect.fn": {
+		"prefix": "ff",
+		"body": [
+			"Effect.fn(\"$1\")(function*(){",
+			"\t$0",
+			"})"
+		]
+	}
+}
