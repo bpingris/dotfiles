@@ -102,7 +102,7 @@ require("lazypack").setup({
 				end,
 				formatters_by_ft = {
 					-- lua = { "stylua" },
-					-- typescript = get_js_formatter,
+					typescript = get_js_formatter,
 					-- typescriptreact = get_js_formatter,
 					-- javascript = get_js_formatter,
 					-- javascriptreact = get_js_formatter,
@@ -147,12 +147,22 @@ require("lazypack").setup({
 			},
 		},
 	},
-
 	{
 		"https://github.com/nvim-treesitter/nvim-treesitter",
 		after = function()
+			-- Blood parser, re-registered whenever nvim-treesitter reloads its parser table.
+			vim.api.nvim_create_autocmd("User", {
+				pattern = "TSUpdate",
+				callback = function()
+					require("nvim-treesitter.parsers").blood = {
+						install_info = { url = "https://github.com/anomalyco/tree-sitter-blood" },
+					}
+				end,
+			})
+
 			local ensure_installed = {
 				"bash",
+				"blood",
 				"c",
 				"diff",
 				"html",
@@ -187,6 +197,10 @@ require("lazypack").setup({
 				callback = function(args)
 					local buf, filetype = args.buf, args.match
 
+					if filetype == "blood" then
+						return -- handled below; keeps blood's own indent
+					end
+
 					local language = vim.treesitter.language.get_lang(filetype)
 					if not language then
 						return
@@ -203,6 +217,21 @@ require("lazypack").setup({
 					else
 						treesitter_try_attach(buf, language)
 					end
+				end,
+			})
+
+			-- Blood: tree-sitter highlighting and folds; indent stays with the
+			-- parser-free runtime files from the blood repo.
+			vim.api.nvim_create_autocmd("FileType", {
+				pattern = "blood",
+				callback = function(args)
+					if not vim.treesitter.language.add("blood") then
+						return
+					end
+					vim.treesitter.start(args.buf, "blood")
+					vim.wo.foldmethod = "expr"
+					vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+					vim.wo.foldlevel = 99 -- open until you close them
 				end,
 			})
 		end,

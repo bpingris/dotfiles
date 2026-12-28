@@ -6,15 +6,15 @@
       "version": "1.0.0 - 2.0.0"
     },
     "conform.nvim": {
-      "rev": "016802de402556da54c36bd7359b441266b01cdd",
+      "rev": "d016443b1275c990cb7b278777e1129ee403191f",
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "fff.nvim": {
-      "rev": "e6df25388ac98f46aa1385abbd20f7437b071b81",
+      "rev": "a43001f1c78fd4cbb2afcc38e3bd759988ff442a",
       "src": "https://github.com/dmtrKovalenko/fff.nvim"
     },
     "lze": {
-      "rev": "ae45b9f1fd923955a5ebc733b920e23f0c105ae1",
+      "rev": "73a70489adb82edbc617d42ce600e5b9ce717036",
       "src": "https://github.com/BirdeeHub/lze"
     },
     "mason.nvim": {
@@ -22,11 +22,11 @@
       "src": "https://github.com/mason-org/mason.nvim"
     },
     "mini.bracketed": {
-      "rev": "203eb35f386b4fc9abcff1518c84d5537d41c80a",
+      "rev": "0c8803dc9e0714bbe96c2af60463511bd030eca7",
       "src": "https://github.com/nvim-mini/mini.bracketed"
     },
     "nvim-autopairs": {
-      "rev": "7b9923abad60b903ece7c52940e1321d39eccc79",
+      "rev": "f44225babc62e66ab77e4a9ab3af5223cbe518e4",
       "src": "https://github.com/windwp/nvim-autopairs"
     },
     "nvim-surround": {
@@ -34,11 +34,11 @@
       "src": "https://github.com/kylechui/nvim-surround"
     },
     "nvim-tree.lua": {
-      "rev": "b2aadda94b107480c48e548d6db51c6840b7b33c",
+      "rev": "db38ab66edea53ca56d85e462b661d889973d607",
       "src": "https://github.com/nvim-tree/nvim-tree.lua"
     },
     "nvim-treesitter": {
-      "rev": "074aa4422bf029908338e855d0c0f71470a971bb",
+      "rev": "8ba77e79d8d734ac2184bfee0aaff397d3eb7f49",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "supermaven-nvim": {
@@ -46,7 +46,7 @@
       "src": "https://github.com/supermaven-inc/supermaven-nvim"
     },
     "tokyonight.nvim": {
-      "rev": "cdc07ac78467a233fd62c493de29a17e0cf2b2b6",
+      "rev": "590951094a8f0b422b17c45788500fd719de86aa",
       "src": "https://github.com/folke/tokyonight.nvim"
     },
     "ts-comments.nvim": {

@@ -1,6 +1,7 @@
 vim.lsp.enable({
 	"astro",
 	"biome",
+	"blood",
 	"clangd",
 	"gopls",
 	"gsx",
@@ -16,11 +17,9 @@ vim.lsp.enable({
 	-- "tailwindcss",
 	"templ",
 	"terraformls",
-	"ts_go_ls",
+	"tsc",
 	"ty",
 	"zls",
-	-- "ts_ls",
-	-- "vtsls",
 })
 
 vim.diagnostic.config({ virtual_text = true })
